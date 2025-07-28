@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { helloWorld } from "@/lib/hello";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
           height={38}
           priority
         />
+        <p className="text-2xl font-bold text-center mb-4">{helloWorld()}</p>
         <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
           <li className="mb-2 tracking-[-.01em]">
             Get started by editing{" "}
