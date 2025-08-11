@@ -1,6 +1,10 @@
 import Image from "next/image";
+import { helloWorld, helloWorldData } from "@/lib/hello";
 
 export default function Home() {
+  const greeting = helloWorld();
+  const greetingData = helloWorldData("Next.js");
+
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
@@ -12,6 +16,17 @@ export default function Home() {
           height={38}
           priority
         />
+        <div className="bg-black/[.05] dark:bg-white/[.06] p-4 rounded-lg border">
+          <h2 className="font-semibold text-lg mb-2">Hello World Function Demo</h2>
+          <div className="font-mono text-sm space-y-2">
+            <p><strong>Simple greeting:</strong> {greeting}</p>
+            <p><strong>Greeting with data:</strong> {greetingData.message}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400">
+              Generated at: {new Date(greetingData.timestamp).toLocaleString()}
+            </p>
+          </div>
+        </div>
+
         <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
           <li className="mb-2 tracking-[-.01em]">
             Get started by editing{" "}
